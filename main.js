@@ -201,6 +201,7 @@ function initForms() {
                 hint.textContent = 'No se pudo registrar. Intenta de nuevo o escribe a 593reencauche@gmail.com o al WhatsApp +593 98 013 5459.';
                 return;
             }
+            if (outcome === 'guardado') window.medir?.('generate_lead', { unidad: data.get('unidad'), tema: data.get('tema') });
             // Si el visitante cerró el diálogo mientras se enviaba, no se le mueve la página.
             if (!dialog.open) return;
             active = form;
